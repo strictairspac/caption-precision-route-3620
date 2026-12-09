@@ -18,6 +18,7 @@ python3 -m app --actor demo-viewer --role viewer search examples/dirty-query.jso
 python3 -m app operate examples/operation.json --key sample-operation
 python3 -m app --actor demo-viewer --role viewer search examples/after-query.json
 python3 -m app deltas --limit 4
+python3 -m app --actor demo-viewer --role viewer elite
 python3 -m unittest
 ```
 
@@ -30,6 +31,7 @@ python3 -m unittest
 - 09:35 从说话者轮次短片续练，同课重复校读只保留一份计分证据。
 - 10:10 辅导员核对当班切片、课程修订和实际抽检错项。
 - 10:20 第二份合格碰轨练习生效，开放同场景的阅读速度练习。
+- 11:00 辅导员从校读票据挑出精校人选：回读折算错项率不超过千分之三，名额两个，其余候选补查另约时间。
 - 15:10 辅导员撤销错绑切片的校读票据，课程入口马上恢复到前置练习。
 - 15:20 学员重查路线，按新面板的限时顺序完成下一个片段。
 
@@ -71,6 +73,7 @@ app/                  Python 应用入口、命令和 HTTP 服务
     engine.py       在线检索、推荐或答案选择
     workflow.py     业务变更校验及生成记录变更
     mastery.py       查询和写入共用的业务规则
+    selection.py     精校人选：回读错项率、名额与补查队列
 tests/               unittest 业务规则、并发、发布与端到端测试
 examples/            正常查询、异常查询和上线操作 JSON
 docs/                HTTP 合约和发布运行说明

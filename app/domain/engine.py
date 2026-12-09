@@ -1,4 +1,5 @@
 from .mastery import bounded, classify, keyword
+from .selection import elite_status
 
 
 def active_lessons(records):
@@ -46,4 +47,5 @@ def evaluate(query, records, policy, context):
                        'revision': lesson['revision'], 'minutes': duration, 'difficulty': -difficulty,
                        'goal': progression[skill]})
     return {'items': result, 'blocked_prerequisites': sorted(blocked), 'minutes_remaining': minutes,
-            'progression': progression, 'rubric_revision': policy['revision']}
+            'progression': progression, 'rubric_revision': policy['revision'],
+            'elite': elite_status(records, policy, context['actor'], day)}

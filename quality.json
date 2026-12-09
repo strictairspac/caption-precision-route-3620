@@ -118,6 +118,29 @@
         "tests/test_domain.py::CaptionTests.test_cycle_fails_preflight_instead_of_recursing_indefinitely",
         "tests/test_domain.py::CaptionTests.test_scope_reports_unknown_label_without_guessing"
       ]
+    },
+    {
+      "name": "精校人选",
+      "paths": [
+        "app/domain/selection.py",
+        "app/service.py",
+        "app/protocol.py",
+        "app/cli.py",
+        "app/cli_args.py"
+      ],
+      "tests": [
+        "tests/test_selection.py::SelectionTests.test_two_hundred_items_one_error_reads_back_full",
+        "tests/test_selection.py::SelectionTests.test_full_readback_is_admitted_and_visible_error_is_not",
+        "tests/test_selection.py::SelectionTests.test_quota_keeps_two_and_others_wait_for_a_separate_appointment",
+        "tests/test_selection.py::SelectionTests.test_one_bad_ticket_disqualifies_a_candidate",
+        "tests/test_selection.py::SelectionTests.test_repeated_ticket_is_counted_once",
+        "tests/test_selection.py::SelectionTests.test_rejected_or_old_rubric_tickets_are_ignored",
+        "tests/test_selection.py::EliteServiceTests.test_shortlist_reflects_live_published_tickets",
+        "tests/test_selection.py::EliteServiceTests.test_withdrawn_ticket_revokes_qualification_immediately",
+        "tests/test_selection.py::EliteServiceTests.test_failed_publication_switch_keeps_previous_complete_tickets",
+        "tests/test_selection.py::EliteServiceTests.test_replaying_the_same_batch_does_not_score_twice",
+        "tests/test_selection.py::EliteServiceTests.test_twelve_concurrent_readbacks_stay_within_budget"
+      ]
     }
   ],
   "pitfalls": [
@@ -156,6 +179,18 @@
     {
       "risk": "游标翻页期间的新变化打乱当前批次复核",
       "test": "tests/test_deltas.py::DeltaTests.test_page_bounds_do_not_move_with_new_writes"
+    },
+    {
+      "risk": "撤票后精校资格仍被缓存",
+      "test": "tests/test_selection.py::EliteServiceTests.test_withdrawn_ticket_revokes_qualification_immediately"
+    },
+    {
+      "risk": "发布切换失败后精校名单读到半套票据",
+      "test": "tests/test_selection.py::EliteServiceTests.test_failed_publication_switch_keeps_previous_complete_tickets"
+    },
+    {
+      "risk": "同一批校读票据重放导致重复计分",
+      "test": "tests/test_selection.py::EliteServiceTests.test_replaying_the_same_batch_does_not_score_twice"
     }
   ]
 }

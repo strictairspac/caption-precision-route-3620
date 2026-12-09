@@ -36,6 +36,8 @@ def parser():
     changes.add_argument("--limit", type=int, default=25)
     events = commands.add_parser("audit", help="Read the mutation trail")
     events.add_argument("--after", type=int, default=0)
+    shortlist = commands.add_parser("elite", help="Select the proofreading shortlist from readback tickets")
+    shortlist.add_argument("--day", type=int)
     serve = commands.add_parser("serve", help="Start the standard-library HTTP service")
     serve.add_argument("--host", default="127.0.0.1")
     serve.add_argument("--port", default=8000, type=int)

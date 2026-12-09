@@ -7,6 +7,7 @@ from app.jsoncodec import integer, object_value
 import platform
 from app.mutations import operate
 from app.search import live_search
+from app.domain.selection import select
 
 
 class CatalogService:
@@ -50,6 +51,16 @@ class CatalogService:
             if observe:
                 result["impression_id"] = feedback.expose(db, actor.name, result["generation"], result)
             return result
+
+    def elite(self, actor, day=None):
+        actor.require("search")
+        with self.store.transaction() as db:
+            current = releases.active(db)
+            if current is None:
+                raise BusinessError("Publish a catalog before reading the shortlist")
+            policy = policies.get(db, current["revision"])
+            return {**select([body for _, _, body in releases.checked_snapshot(db, current)], policy, day),
+                    "generation": current["generation"], "snapshot": current["checksum"]}
 
     def preview(self, actor, payload):
         actor.require("preview")
